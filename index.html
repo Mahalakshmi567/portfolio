@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mahalakshmi B | Backend Developer</title>
+<meta name="description" content="Mahalakshmi B — Software Developer portfolio featuring Java, Spring Boot, React, databases and AI-integrated projects.">
+<title>Mahalakshmi B | Software Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -25,15 +26,21 @@ nav div{display:flex;gap:6px;flex-wrap:wrap}
 nav a{text-decoration:none;padding:4px 12px;border-radius:99px;font-weight:600;font-size:15px}
 nav a:hover{background:var(--sand)}
 #theme{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:3px 12px;font:600 14px Nunito,sans-serif;cursor:pointer}
-.hero{padding:70px 0 60px}
+.hero{padding:88px 0 76px;min-height:390px;display:flex;align-items:center}
+.kicker{display:inline-block;color:var(--teal);font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}
+nav b{font:700 21px Fraunces,Georgia,serif}
+nav .navlinks{display:flex;gap:8px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:6px 11px;border-radius:99px;font-weight:700;font-size:14px}
+nav a:hover{background:var(--sand)}
 .hero h1{font-size:clamp(42px,7.5vw,80px);letter-spacing:-1px}
 .role{font:600 clamp(22px,3.2vw,32px) Fraunces,Georgia,serif;color:var(--teal);min-height:1.3em;margin:10px 0 16px}
-.role i{display:inline-block;width:3px;height:.8em;background:var(--teal);margin-left:3px;vertical-align:-2px;animation:b 1s steps(2) infinite}
+.role i{display:none}
 @keyframes b{50%{opacity:0}}
 .hero p{max-width:52ch;color:var(--muted);margin:0 0 24px}
 .btn{display:inline-block;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:12px;border:2px solid var(--navy);margin:0 8px 8px 0}
 .btn.p{background:var(--navy);color:#FFF9E9;box-shadow:4px 4px 0 var(--teal)}
-.dl[hidden]{display:none}
 button.btn{font:700 17px Nunito,sans-serif;cursor:pointer;line-height:1.65}
 .btn.s{background:var(--card);color:var(--ink);border-color:var(--teal)}
 .facts{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:14px;transform:rotate(1.5deg)}
@@ -48,7 +55,8 @@ h2{font-size:clamp(32px,5vw,46px);margin-bottom:10px}
 .tab{font:700 15px Nunito,sans-serif;border:2px solid var(--teal);background:transparent;color:var(--ink);padding:6px 16px;border-radius:99px;cursor:pointer}
 .tab[aria-pressed=true]{background:var(--teal);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
-.proj{background:var(--card);border:2px solid var(--navy);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--teal)}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(7,59,86,.07);transition:transform .2s,box-shadow .2s}
+.proj:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(7,59,86,.12)}
 .proj.hide{display:none}
 .art{height:130px;background:var(--navy);display:flex;align-items:center;justify-content:center;gap:12px;padding:16px}
 .art.shot{height:auto;padding:0;display:block;border-bottom:2px solid var(--navy)}
@@ -76,7 +84,7 @@ h2{font-size:clamp(32px,5vw,46px);margin-bottom:10px}
 .skills{display:grid;grid-template-columns:200px 1fr;gap:26px}
 .cats{display:flex;flex-direction:column;gap:8px}
 .cats .tab{text-align:left;border-radius:12px}
-.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:24px;min-height:210px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;min-height:210px}
 .panel h3{font-size:26px;margin-bottom:14px}
 .panel .chip{font-size:16px;padding:5px 14px;border-radius:99px;background:var(--bg);border:2px solid var(--teal)}
 .panel .chips{gap:10px}
@@ -89,25 +97,26 @@ h2{font-size:clamp(32px,5vw,46px);margin-bottom:10px}
 .contact h2{font-size:clamp(34px,6vw,56px)}
 .links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
 footer{text-align:center;padding:26px;color:var(--muted);font-size:14px;border-top:2px solid var(--line)}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:40px}.facts{transform:none}.skills{grid-template-columns:1fr}.cats{flex-direction:row;flex-wrap:wrap}nav div a:not(.keep){display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.role i{animation:none}}
+@media(max-width:760px){.hero{padding:58px 0 48px;min-height:0}.skills{grid-template-columns:1fr}.cats{flex-direction:row;flex-wrap:wrap}nav .wrap{align-items:flex-start;flex-direction:column;padding-top:10px;padding-bottom:10px}nav .navlinks{gap:2px}nav a{padding:5px 8px;font-size:13px}.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.proj{transition:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Portfolio</b><div><a href="#projects" class="keep">Projects</a><a href="#skills" class="keep">Skills</a><a href="#education">Education</a><a href="#contact" class="keep">Contact</a></div><a class="tab dl" href="Mahalakshmi_B_Resume.pdf" download style="padding:3px 12px;font-size:14px;text-decoration:none;display:inline-block">Resume</a><button id="theme" type="button" aria-label="Toggle light or dark theme">Dark</button></div></nav>
-
+<nav aria-label="Main navigation"><div class="wrap"><b>Mahalakshmi B</b><div class="navlinks"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">About</a><a href="#contact">Contact</a></div></div></nav>
 <header class="wrap hero">
 <div>
+<span class="kicker">Hello, I'm</span>
 <h1>Mahalakshmi B</h1>
-<div class="role" aria-live="polite"><span id="typed"></span><i></i></div>
-<p>Third-year IT student building secure, well-tested backends in Java and Spring Boot, with React frontends and AI features (Gemini) on top. I like projects where the data model is clean and the product actually gets used.</p>
-<a class="btn p" href="#projects">See my projects</a><a class="btn s" href="https://github.com/Mahalakshmi567" target="_blank" rel="noopener">GitHub</a><a class="btn s dl" href="Mahalakshmi_B_Resume.pdf" download>Download resume</a>
+<div class="role">Software Developer</div>
+<p>IT student and software developer interested in building useful, reliable applications. I work with Java, Spring Boot, React, databases and AI integrations, and enjoy turning practical problems into working software.</p>
+<a class="btn p" href="#projects">Explore my projects</a>
+<a class="btn s" href="#contact">Get in touch</a>
 </div>
 </header>
 
 <section id="projects" class="alt"><div class="wrap">
 <h2>Things I've built</h2>
-<p class="sub">Three projects, from feature flags to lost-and-found to AI bug triage. Filter by focus, click a screenshot to enlarge it, and open a card for details.</p>
+<p class="sub">A selection of applications I have built, exploring backend development, full-stack features, real-time systems and AI integration. Select a filter to explore each project.</p>
 <div class="tabs" id="ptabs">
 <button class="tab" data-f="all" aria-pressed="true">All</button>
 <button class="tab" data-f="spring" aria-pressed="false">Spring Boot</button>
@@ -166,14 +175,14 @@ footer{text-align:center;padding:26px;color:var(--muted);font-size:14px;border-t
 
 <section id="skills"><div class="wrap">
 <h2>What I work with</h2>
-<p class="sub">Pick a category.</p>
+<p class="sub">Technologies and concepts I have worked with across my projects and learning.</p>
 <div class="skills">
 <div class="cats" id="cats" role="group" aria-label="Skill categories"></div>
 <div class="panel"><h3 id="ph"></h3><div class="chips" id="pc"></div></div>
 </div></div></section>
 
 <section id="education" class="alt"><div class="wrap">
-<h2>Education and wins</h2><p class="sub"></p>
+<h2>About me</h2><p class="sub">My academic background and learning milestones.</p>
 <div class="edu">
 <div class="box"><h3>Education</h3><ul>
 <li><strong>B.Tech, Information Technology</strong>, Sri Manakula Vinayagar Engineering College, Puducherry. Graduating 2028, CGPA 8.75/10.</li>
@@ -189,11 +198,10 @@ footer{text-align:center;padding:26px;color:var(--muted);font-size:14px;border-t
 
 <section id="contact" class="contact"><div class="wrap">
 <h2>Let's build something</h2>
-<p class="sub" style="margin-inline:auto">Open to internships and backend projects. The fastest way to reach me is email.</p>
+<p class="sub" style="margin-inline:auto">Open to software development internships, collaborative projects and opportunities to keep learning. Feel free to reach out by email.</p>
 <div class="links">
-<a class="btn s dl" href="Mahalakshmi_B_Resume.pdf" download>Download resume</a>
 <a class="btn p" href="mailto:mahalakshmiii567@gmail.com">mahalakshmiii567@gmail.com</a>
-<a class="btn s" href="https://www.linkedin.com/in/maha-lakshmi-169257329" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn s" href="https://www.linkedin.com/in/mahalakshmi-b-169257329/" target="_blank" rel="noopener">LinkedIn</a>
 <a class="btn s" href="https://github.com/Mahalakshmi567" target="_blank" rel="noopener">GitHub</a>
 <a class="btn s" href="tel:+919791759834">+91 97917 59834</a>
 </div></div></section>
@@ -202,10 +210,6 @@ footer{text-align:center;padding:26px;color:var(--muted);font-size:14px;border-t
 
 <script>
 (function(){
-var roles=["Backend Developer","Spring Boot Engineer","Full-stack Builder","AI Integration Enthusiast"],ri=0,ci=0,del=false,el=document.getElementById('typed');
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=roles[0]}else{
-(function tick(){var w=roles[ri];ci+=del?-1:1;el.textContent=w.slice(0,ci);var d=del?40:85;
-if(!del&&ci===w.length){del=true;d=1600}else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;d=300}setTimeout(tick,d)})()}
 
 var tabs=document.querySelectorAll('#ptabs .tab'),projs=document.querySelectorAll('.proj');
 tabs.forEach(function(t){t.onclick=function(){tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t)});
